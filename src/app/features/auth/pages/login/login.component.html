@@ -1,0 +1,64 @@
+<form
+  [formGroup]="myForm"
+  class="d-flex flex-column align-items-center"
+  (ngSubmit)="onSubmit()"
+>
+
+  <div class="w-50 mb-3">
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      class="form-control"
+      formControlName="email"
+    >
+
+    @if(myForm.controls.email.errors?.['required']
+    && myForm.controls.email.touched){
+      <div class="text-danger">Email is required</div>
+    }
+
+    @else if(myForm.controls.email.errors?.['email']
+    && myForm.controls.email.touched){
+      <div class="text-danger">Invalid email</div>
+    }
+
+  </div>
+
+  <div class="w-50 mb-3">
+
+    <label>Password</label>
+
+    <input
+      type="password"
+      class="form-control"
+      formControlName="password"
+    >
+
+    @if(myForm.controls.password.errors?.['required']
+    && myForm.controls.password.touched){
+      <div class="text-danger">Password is required</div>
+    }
+
+  </div>
+
+  @if(invalidCredentials){
+    <div class="text-danger mb-2">
+      Invalid email or password
+    </div>
+  }
+  <div class=" d-flex">
+    <button class="btn btn-secondary me-3" [disabled]="myForm.invalid">
+      Login
+    </button>
+    <span>
+
+      <a routerLink="/register" class="d-block text-info mt-2">
+        Register
+    </a>
+    </span>
+
+  </div>
+
+</form>

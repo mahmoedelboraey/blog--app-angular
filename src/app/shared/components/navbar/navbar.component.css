@@ -1,0 +1,6 @@
+.active{
+    color: white !important;
+    font-weight: bold;
+    background-color: rgb(116, 126, 43);
+    border-radius: 15px;
+}

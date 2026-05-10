@@ -1,0 +1,61 @@
+<form action=""   [formGroup]="myForm"  class=" d-flex flex-column   align-items-center  " (ngSubmit)="onSubmit()"> 
+    <div class=" w-50 mb-3">
+      <label for="username" class="form-label">username</label>
+      <input type="text" class="form-control" id="username" placeholder="User name"  formControlName="username">
+      @if(myForm.controls.username.errors?.['required'] && myForm.controls.username.touched){
+        <div class="text-danger">username is required</div>
+      }@else if(myForm.controls.username.errors?.['minlength'] && myForm.controls.username.touched){
+        <div class="text-danger">username must be at least 3 characters</div>
+      }
+
+
+    </div>
+    <div class=" w-50 mb-3">
+      <label for="email" class="form-label">Email address</label>
+      <input type="email" class="form-control" id="email" placeholder="name@example.com" formControlName="email">
+        @if(myForm.controls.email.errors?.['required'] && myForm.controls.email.touched){
+          <div class="text-danger">email is required</div>
+        }@else if(myForm.controls.email.errors?.['email'] && myForm.controls.email.touched){
+          <div class="text-danger">email must be a valid email address</div>
+        }
+
+    </div>
+    <div class=" w-50 mb-3">
+      <label for="Password" class="form-label">Password</label>
+      <input type="Password" class="form-control" id="Password" placeholder="Password" formControlName="password">
+        @if(myForm.controls.password.errors?.['required'] && myForm.controls.password.touched){
+          <div class="text-danger">password is required</div>
+        }@else if(myForm.controls.password.errors?.['minlength'] && myForm.controls.password.touched){
+          <div class="text-danger">password must be at least 6 characters</div>
+        }
+
+
+
+    </div>
+    <div class="w-50 mb-3">
+      <label for="confirmPassword" class="form-label">confirmPassword address</label>
+      <input type="password" class="form-control" id="confirmPassword" placeholder="confirmPassword" formControlName="confirmPassword" >
+        @if(myForm.controls.confirmPassword.errors?.['required'] && myForm.controls.confirmPassword.touched){
+          <div class="text-danger">confirmPassword is required</div>
+        }@else if(myForm.controls.confirmPassword.errors?.['minlength'] && myForm.controls.confirmPassword.touched){
+          <div class="text-danger">confirmPassword must be at least 6 characters</div>
+        }@else if(myForm.errors?.['passwordsMismatch'] && myForm.controls.confirmPassword.touched){
+          <div class="text-danger">passwords do not match</div>
+        }
+    </div>
+    <div>
+      <button type="submit" class="btn btn-secondary me-2" [disabled]="myForm.invalid" >Register</button>
+      <button type="button" class="btn btn-dark" (click)="myForm.reset()"> Reset </button>
+        @if(!emailExists){
+         <div class="text-danger border-black border-1 rounded-3 w-100 p-2 mt-2">
+        Email already exists
+        </div>}
+          <p class="mt-3">
+    Do you have an account?
+    <a routerLink="/login" class=" text-info">
+      Login
+    </a>
+
+  </p>
+    </div>
+</form>

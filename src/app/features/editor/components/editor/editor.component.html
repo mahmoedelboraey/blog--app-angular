@@ -1,0 +1,91 @@
+<!-- <div class="container mt-4">
+
+  <h2>Create Article</h2>
+
+  <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+
+      <label>Title</label>
+
+      <input class="form-control" formControlName="title">
+
+      @if(myForm.controls.title.touched && myForm.controls.title.invalid){
+        <small class="text-danger">Title is required (min 3 chars)</small>
+      }
+
+    </div>
+
+    <div class="mb-3">
+
+      <label>Content</label>
+
+      <textarea class="form-control" formControlName="content"></textarea>
+
+      @if(myForm.controls.content.touched && myForm.controls.content.invalid){
+        <small class="text-danger">Content is required (min 10 chars)</small>
+      }
+
+    </div>
+
+    <button class="btn btn-primary" [disabled]="isLoading">
+      Create
+    </button>
+
+  </form>
+
+</div> -->
+
+<div class="container mt-4">
+
+  <form
+    [formGroup]="myForm"
+    (ngSubmit)="onSubmit()"
+  >
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Title
+      </label>
+
+      <input
+        type="text"
+        class="form-control"
+        formControlName="title"
+      >
+
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Content
+      </label>
+
+      <textarea
+        rows="8"
+        class="form-control"
+        formControlName="content"
+      ></textarea>
+
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+    >
+
+      @if(articleId){
+        Update Article
+      }
+
+      @else {
+        Create Article
+      }
+
+    </button>
+
+  </form>
+
+</div>
